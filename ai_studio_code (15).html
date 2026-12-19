@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Hóa học 12 - Học kì I (NH 2026–2027)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-hover: #1e40af;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-2: #0f172a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-light: #1e3a8a33;
+      --primary-hover: #60a5fa;
+      --success: #4ade80;
+      --success-bg: #14532d66;
+      --danger: #f87171;
+      --danger-bg: #7f1d1d66;
+      --warning: #fbbf24;
+      --warning-bg: #78350f66;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+    .brand-title span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--primary); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-success {
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: transparent;
+    }
+    .btn-danger:hover { background: var(--danger-bg); }
+    .btn-ghost-white {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-ghost-white:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: #fff;
+      color: #fff;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 16px 60px;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .container { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-item {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s;
+    }
+    .nav-item:hover { background: var(--surface-2); }
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--border);
+      color: var(--text-muted);
+    }
+    .nav-item.active .nav-badge {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .mode-btn {
+      padding: 6px 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    /* Main content */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .pill.pill-wrong.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .section-header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      margin: 22px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-header:first-child { margin-top: 0; }
+    .section-header h2 { margin: 0; font-size: 17px; }
+
+    .part-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 10px;
+      padding: 6px 0 6px 10px;
+      border-left: 4px solid var(--warning);
+    }
+    .part-banner-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--warning);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct-card { border-left: 4px solid var(--success); }
+    .q-card.wrong-card { border-left: 4px solid var(--danger); }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .q-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .bookmark-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .bookmark-btn.saved { color: #eab308; }
+
+    .q-text {
+      font-size: 15px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    /* Wrong retry alert */
+    .retry-alert {
+      margin-bottom: 12px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      font-size: 13.2px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* MCQ Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .option-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14.5px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+    .option-btn.opt-correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: var(--success);
+      font-weight: 700;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+      color: var(--danger);
+    }
+
+    /* True/False Rows */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-2);
+      flex-wrap: wrap;
+    }
+    .tf-row.tf-correct { border-color: var(--success); background: var(--success-bg); }
+    .tf-row.tf-wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .tf-stmt { flex: 1; min-width: 240px; font-size: 14.5px; }
+    .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .tf-choice {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tf-choice.active-true { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .tf-choice.active-false { background: #475569; color: #fff; border-color: #475569; }
+
+    /* Short Answer & Essay */
+    .sa-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sa-input {
+      padding: 9px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14.5px;
+      width: 240px;
+      max-width: 100%;
+    }
+    .sa-input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    .essay-area {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    /* Feedback / Explanation */
+    .q-footer {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .exp-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      font-size: 13.8px;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+
+    .badge-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .status-ok { background: var(--success-bg); color: var(--success); }
+    .status-bad { background: var(--danger-bg); color: var(--danger); }
+
+    .exam-result-banner {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+    .exam-result-banner.show { display: block; }
+    .score-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">HÓA 12</div>
+      <div class="brand-title">
+        <h1>Bộ Đề Ôn Luyện Hóa Học 12 — Học Kì I</h1>
+        <span>Bám sát giới hạn KTCK1 (NH 2026–2027) • 5 Chương • 4 Dạng bài chuẩn</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeToggle" title="Chuyển giao diện Sáng/Tối">🌙 Giao diện</button>
+      <button class="btn btn-danger" id="resetBtn">↺ Làm lại tất cả</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Chế độ làm bài</div>
+        <div class="mode-switch">
+          <button class="mode-btn active" data-mode="practice">📖 Ôn tập</button>
+          <button class="mode-btn" data-mode="exam">📝 Thi thử</button>
+        </div>
+        <div id="modeHint" style="font-size:12px;color:var(--text-muted);margin-top:6px;">
+          Câu làm sai sẽ tự xóa tiến độ và chuyển vào mục Làm sai để bạn luyện lại ngay.
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-row">
+          <span>Tiến độ (câu đã đạt)</span>
+          <strong id="progressText">0 / 70</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <div class="stat-row" style="margin-top:10px;margin-bottom:0;">
+          <span>Điểm trắc nghiệm (tạm tính)</span>
+          <strong id="liveScore" style="color:var(--primary)">0.00 đ</strong>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Chọn chương ôn tập</div>
+        <div class="nav-list" id="chapterNav"></div>
+      </div>
+
+      <button class="btn btn-success" id="submitAllBtn" style="width:100%;justify-content:center;padding:10px;">
+        ✅ Nộp bài & Chấm điểm
+      </button>
+    </aside>
+
+    <!-- Main Area -->
+    <main>
+      <div class="exam-result-banner" id="examBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-size:13px;color:var(--text-muted);font-weight:600;">KẾT QUẢ CHẤM BÀI (PHẦN I, II, III)</div>
+            <div class="score-big" id="finalScoreText">0.00 / 0.00 điểm</div>
+            <div id="finalDetailText" style="font-size:13.5px;margin-top:4px;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-danger" id="jumpWrongBtn">❌ Làm lại các câu sai</button>
+            <button class="btn btn-primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Lên đầu trang ↑</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="typeFilters">
+          <button class="pill active" data-type="all">Tất cả dạng</button>
+          <button class="pill" data-type="mcq">I. Trắc nghiệm</button>
+          <button class="pill" data-type="tf">II. Đúng – Sai</button>
+          <button class="pill" data-type="sa">III. Trả lời ngắn</button>
+          <button class="pill" data-type="essay">IV. Tự luận</button>
+        </div>
+        <div class="filter-pills" id="statusFilters">
+          <button class="pill active" data-status="all">Tất cả</button>
+          <button class="pill" data-status="unanswered">Chưa làm</button>
+          <button class="pill pill-wrong" data-status="wrong" id="wrongFilterPill">❌ Làm sai (0)</button>
+          <button class="pill" data-status="saved">⭐ Đánh dấu</button>
+        </div>
+      </div>
+
+      <div id="questionsContainer"></div>
+    </main>
+  </div>
+
+<script>
+// ==================== DỮ LIỆU ĐẦY ĐỦ 5 CHƯƠNG ====================
+const CHAPTERS = [
+  { id: 1, title: "Chương 1: Ester – Lipid & Xà phòng – Chất giặt rửa" },
+  { id: 2, title: "Chương 2: Carbohydrate" },
+  { id: 3, title: "Chương 3: Hợp chất chứa Nitrogen" },
+  { id: 4, title: "Chương 4: Polymer & Vật liệu Polymer" },
+  { id: 5, title: "Chương 5: Pin điện và Điện phân" }
+];
+
+const QUESTIONS = [
+  // ================= CHƯƠNG 1 =================
+  {
+    id: "c1_mcq_1", ch: 1, part: "I", type: "mcq", num: 1,
+    q: "Chất nào sau đây là ester no, đơn chức, mạch hở?",
+    opts: [
+      "CH<sub>3</sub>COOCH=CH<sub>2</sub>.",
+      "HCOOCH<sub>3</sub>.",
+      "(COO)<sub>2</sub>(CH<sub>3</sub>)<sub>2</sub>.",
+      "CH<sub>3</sub>COOH."
+    ],
+    ans: 1,
+    exp: "HCOOCH<sub>3</sub> (methyl formate) có công thức dạng C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (n = 2) là ester no, đơn chức, mạch hở. A là ester không no, C là diester, D là carboxylic acid."
+  },
+  {
+    id: "c1_mcq_2", ch: 1, part: "I", type: "mcq", num: 2,
+    q: "Tên gọi của ester có công thức cấu tạo CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub> là",
+    opts: ["ethyl acetate.", "methyl propionate.", "propyl formate.", "methyl acetate."],
+    ans: 1,
+    exp: "Gốc R' là –CH<sub>3</sub> (methyl), gốc acid CH<sub>3</sub>CH<sub>2</sub>COO– (propionate) → tên gọi là methyl propionate."
+  },
+  {
+    id: "c1_mcq_3", ch: 1, part: "I", type: "mcq", num: 3,
+    q: "Số đồng phân cấu tạo ester ứng với công thức phân tử C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> là",
+    opts: ["2.", "3.", "4.", "5."],
+    ans: 2,
+    exp: "Có 4 đồng phân cấu tạo ester của C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>: HCOOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>, HCOOCH(CH<sub>3</sub>)<sub>2</sub>, CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>, C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub>."
+  },
+  {
+    id: "c1_mcq_4", ch: 1, part: "I", type: "mcq", num: 4,
+    q: "Dãy gồm các chất được xếp theo chiều nhiệt độ sôi <em>tăng dần</em> từ trái sang phải là",
+    opts: [
+      "C<sub>2</sub>H<sub>5</sub>OH, CH<sub>3</sub>COOH, HCOOCH<sub>3</sub>.",
+      "HCOOCH<sub>3</sub>, C<sub>2</sub>H<sub>5</sub>OH, CH<sub>3</sub>COOH.",
+      "CH<sub>3</sub>COOH, C<sub>2</sub>H<sub>5</sub>OH, HCOOCH<sub>3</sub>.",
+      "HCOOCH<sub>3</sub>, CH<sub>3</sub>COOH, C<sub>2</sub>H<sub>5</sub>OH."
+    ],
+    ans: 1,
+    exp: "Cùng phân tử khối (hoặc gần nhau): Ester (không có liên kết hydrogen) < Alcohol (có liên kết H) < Carboxylic acid (có liên kết H bền hơn). Vậy thứ tự tăng dần: HCOOCH<sub>3</sub> < C<sub>2</sub>H<sub>5</sub>OH < CH<sub>3</sub>COOH."
+  },
+  {
+    id: "c1_mcq_5", ch: 1, part: "I", type: "mcq", num: 5,
+    q: "Ester nào sau đây khi thủy phân hoàn toàn trong dung dịch NaOH đun nóng thu được 2 muối và nước?",
+    opts: ["Ethyl formate.", "Vinyl acetate.", "Phenyl acetate.", "Benzyl acetate."],
+    ans: 2,
+    exp: "Phenyl acetate (CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub>) + 2NaOH → CH<sub>3</sub>COONa + C<sub>6</sub>H<sub>5</sub>ONa + H<sub>2</sub>O (thu được 2 muối và nước)."
+  },
+  {
+    id: "c1_mcq_6", ch: 1, part: "I", type: "mcq", num: 6,
+    q: "Ester X có mùi thơm chuối chín dùng làm hương liệu thực phẩm. Công thức cấu tạo của X là",
+    opts: [
+      "CH<sub>3</sub>COOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>.",
+      "CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub>.",
+      "C<sub>2</sub>H<sub>5</sub>COOC<sub>2</sub>H<sub>5</sub>.",
+      "C<sub>3</sub>H<sub>7</sub>COOC<sub>2</sub>H<sub>5</sub>."
+    ],
+    ans: 1,
+    exp: "Isoamyl acetate CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub> có mùi chuối chín."
+  },
+  {
+    id: "c1_mcq_7", ch: 1, part: "I", type: "mcq", num: 7,
+    q: "Chất béo là triester của glycerol với",
+    opts: [
+      "các carboxylic acid bất kì.",
+      "các alcohol đơn chức.",
+      "các acid béo.",
+      "các hợp chất đa chức."
+    ],
+    ans: 2,
+    exp: "Chất béo (triglyceride) là triester của glycerol với các acid béo (acid monocarboxylic mạch carbon dài, không phân nhánh)."
+  },
+  {
+    id: "c1_mcq_8", ch: 1, part: "I", type: "mcq", num: 8,
+    q: "Hydrogen hóa hoàn toàn triolein (xúc tác Ni, t°) thu được sản phẩm là",
+    opts: ["tripalmitin.", "tristearin.", "trilinolein.", "oleic acid."],
+    ans: 1,
+    exp: "(C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3H<sub>2</sub> → (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> (tristearin)."
+  },
+  {
+    id: "c1_mcq_9", ch: 1, part: "I", type: "mcq", num: 9,
+    q: "Thành phần chính của xà phòng là",
+    opts: [
+      "muối sodium hoặc potassium của acid béo (mạch dài).",
+      "muối sodium alkylbenzene sulfonate.",
+      "hỗn hợp glycerol và ethanol.",
+      "các triglyceride chưa thủy phân."
+    ],
+    ans: 0,
+    exp: "Thành phần chính của xà phòng là muối sodium (Na) hoặc potassium (K) của các acid béo."
+  },
+  {
+    id: "c1_mcq_10", ch: 1, part: "I", type: "mcq", num: 10,
+    q: "Ưu điểm nổi bật của chất giặt rửa tổng hợp so với xà phòng là",
+    opts: [
+      "dễ phân hủy sinh học hoàn toàn trong tự nhiên.",
+      "dùng được trong nước cứng và môi trường acid.",
+      "được điều chế trực tiếp từ mỡ động vật.",
+      "có chứa gốc carboxylate –COO<sup>−</sup> ưa nước."
+    ],
+    ans: 1,
+    exp: "Chất giặt rửa tổng hợp (như muối sulfate/sulfonate) không tạo kết tủa với ion Ca<sup>2+</sup>, Mg<sup>2+</sup> nên dùng được trong nước cứng và môi trường acid."
+  },
+  {
+    id: "c1_tf_1", ch: 1, part: "II", type: "tf", num: 1,
+    q: "Thực hiện thí nghiệm thủy phân ethyl acetate ở 60–70°C trong hai ống nghiệm: ống (1) thêm dd H<sub>2</sub>SO<sub>4</sub> 20%, ống (2) thêm dd NaOH 30%.",
+    stmts: [
+      { key: "a", text: "Trước khi đun nóng, chất lỏng trong cả hai ống nghiệm đều tách thành hai lớp.", ans: true },
+      { key: "b", text: "Phản ứng ở ống (1) là phản ứng thuận nghịch, xảy ra không hoàn toàn.", ans: true },
+      { key: "c", text: "Sau khi đun nóng đủ lâu, ống (2) thu được hỗn hợp chất lỏng đồng nhất.", ans: true },
+      { key: "d", text: "Để tăng tốc độ phản ứng xà phòng hóa ở ống (2), người ta thêm vào dung dịch NaCl bão hòa.", ans: false }
+    ],
+    exp: "a) Đúng (ester nhẹ hơn và không tan trong nước). b) Đúng. c) Đúng (sản phẩm muối CH<sub>3</sub>COONa và C<sub>2</sub>H<sub>5</sub>OH đều tan tốt). d) Sai: NaCl bão hòa thêm vào sau phản ứng để tách lớp muối xà phòng (không phải để tăng tốc độ phản ứng)."
+  },
+  {
+    id: "c1_tf_2", ch: 1, part: "II", type: "tf", num: 2,
+    q: "Cho các nhận định về lipid, chất béo và xà phòng:",
+    stmts: [
+      { key: "a", text: "Chất béo nhẹ hơn nước, không tan trong nước và tan tốt trong dung môi hữu cơ không phân cực.", ans: true },
+      { key: "b", text: "Dầu thực vật thường ở trạng thái lỏng vì chứa nhiều gốc acid béo no.", ans: false },
+      { key: "c", text: "Phân tử xà phòng và chất giặt rửa tổng hợp đều có một đầu ưa nước và một đuôi kị nước.", ans: true },
+      { key: "d", text: "Trong thí nghiệm xà phòng hóa chất béo bằng bát sứ, có thể thay bát sứ bằng bát nhôm cho bền nhiệt.", ans: false }
+    ],
+    exp: "a) Đúng. b) Sai (chứa nhiều gốc acid béo <em>không no</em>). c) Đúng. d) Sai (bát nhôm Al bị dung dịch kiềm NaOH ăn mòn/tan)."
+  },
+  {
+    id: "c1_sa_1", ch: 1, part: "III", type: "sa", num: 1,
+    q: "Đun nóng 12,0 g acetic acid với 11,5 g ethanol (có H<sub>2</sub>SO<sub>4</sub> đặc xúc tác), hiệu suất phản ứng đạt 75%. Khối lượng ethyl acetate thu được là bao nhiêu gam? (làm tròn đến hàng phần mười)",
+    ans: ["13.2", "13,2"],
+    exp: "n<sub>CH<sub>3</sub>COOH</sub> = 12/60 = 0,2 mol; n<sub>C<sub>2</sub>H<sub>5</sub>OH</sub> = 11,5/46 = 0,25 mol → tính theo acid.<br>m<sub>ester</sub> = 0,2 × 88 × 0,75 = <strong>13,2 g</strong>."
+  },
+  {
+    id: "c1_sa_2", ch: 1, part: "III", type: "sa", num: 2,
+    q: "Xà phòng hóa hoàn toàn 17,68 g triolein (M = 884) bằng dung dịch NaOH vừa đủ. Khối lượng muối sodium oleate thu được là bao nhiêu gam? (làm tròn đến hàng phần trăm)",
+    ans: ["18.24", "18,24"],
+    exp: "n<sub>triolein</sub> = 17,68/884 = 0,02 mol → n<sub>C<sub>17</sub>H<sub>33</sub>COONa</sub> = 3 × 0,02 = 0,06 mol.<br>m = 0,06 × 304 = <strong>18,24 g</strong>."
+  },
+  {
+    id: "c1_es_1", ch: 1, part: "IV", type: "essay", num: 1,
+    q: "Cho 7,40 g hỗn hợp X gồm methyl formate và ethyl acetate (tỉ lệ mol 1 : 1) tác dụng hoàn toàn với 200 mL dung dịch NaOH 1 M. Cô cạn dung dịch sau phản ứng thu được m gam chất rắn khan. Tính m.",
+    exp: "Đặt n<sub>HCOOCH<sub>3</sub></sub> = n<sub>CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub></sub> = a → a(60 + 88) = 7,40 → a = 0,05 mol.<br>n<sub>NaOH ban đầu</sub> = 0,2 × 1 = 0,2 mol → n<sub>NaOH phản ứng</sub> = 0,1 mol → n<sub>NaOH dư</sub> = 0,1 mol.<br>Chất rắn khan gồm HCOONa (0,05 mol), CH<sub>3</sub>COONa (0,05 mol) và NaOH dư (0,1 mol).<br>m<sub>rắn</sub> = 0,05×68 + 0,05×82 + 0,1×40 = <strong>11,5 g</strong>."
+  },
+  {
+    id: "c1_es_2", ch: 1, part: "IV", type: "essay", num: 2,
+    q: "Xà phòng hóa 500 kg chất béo chứa 89% tristearin (còn lại là tạp chất trơ không phản ứng) bằng dung dịch NaOH dư. Biết hiệu suất toàn bộ quá trình đạt 85%, tính khối lượng muối sodium stearate thu được (kg).",
+    exp: "m<sub>tristearin</sub> = 500 × 0,89 = 445 kg → n<sub>tristearin</sub> = 445 / 890 = 0,5 kmol.<br>1 mol tristearin tạo 3 mol C<sub>17</sub>H<sub>35</sub>COONa (M = 306).<br>m<sub>C<sub>17</sub>H<sub>35</sub>COONa</sub> = 0,5 × 3 × 306 × 0,85 = <strong>390,15 kg</strong>."
+  },
+
+  // ================= CHƯƠNG 2 =================
+  {
+    id: "c2_mcq_1", ch: 2, part: "I", type: "mcq", num: 1,
+    q: "Carbohydrate nào sau đây thuộc loại disaccharide?",
+    opts: ["Glucose.", "Fructose.", "Saccharose.", "Tinh bột."],
+    ans: 2,
+    exp: "Saccharose (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>) là disaccharide. Glucose và fructose là monosaccharide; tinh bột là polysaccharide."
+  },
+  {
+    id: "c2_mcq_2", ch: 2, part: "I", type: "mcq", num: 2,
+    q: "Ở người khỏe mạnh lúc đói, nồng độ glucose trong máu nằm trong khoảng",
+    opts: ["4,4–7,2 mmol/L.", "1,0–2,5 mmol/L.", "10,0–15,0 mmol/L.", "0,1–0,5 mmol/L."],
+    ans: 0,
+    exp: "Nồng độ glucose trong máu người khỏe mạnh lúc đói khoảng 4,4–7,2 mmol/L (tương đương 80–130 mg/dL)."
+  },
+  {
+    id: "c2_mcq_3", ch: 2, part: "I", type: "mcq", num: 3,
+    q: "Thuốc thử thích hợp nhất để phân biệt dung dịch glucose và dung dịch fructose là",
+    opts: [
+      "Cu(OH)<sub>2</sub>/OH<sup>−</sup> ở t° thường.",
+      "dung dịch [Ag(NH<sub>3</sub>)<sub>2</sub>]OH.",
+      "nước bromine (Br<sub>2</sub>).",
+      "dung dịch NaOH loãng."
+    ],
+    ans: 2,
+    exp: "Glucose có nhóm –CHO nên làm mất màu nước bromine; fructose không làm mất màu nước bromine."
+  },
+  {
+    id: "c2_mcq_4", ch: 2, part: "I", type: "mcq", num: 4,
+    q: "Dung dịch nào sau đây <em>không</em> hòa tan được Cu(OH)<sub>2</sub> ở nhiệt độ thường tạo dung dịch xanh lam?",
+    opts: ["Glucose.", "Saccharose.", "Maltose.", "Tinh bột."],
+    ans: 3,
+    exp: "Tinh bột không hòa tan Cu(OH)<sub>2</sub> ở nhiệt độ thường."
+  },
+  {
+    id: "c2_mcq_5", ch: 2, part: "I", type: "mcq", num: 5,
+    q: "Liên kết nối giữa gốc α-glucose và gốc β-fructose trong phân tử saccharose là liên kết",
+    opts: ["α-1,4-glycoside.", "α-1,2-glycoside.", "β-1,4-glycoside.", "α-1,6-glycoside."],
+    ans: 1,
+    exp: "Saccharose được tạo từ 1 đơn vị α-glucose và 1 đơn vị β-fructose qua liên kết α-1,2-glycoside."
+  },
+  {
+    id: "c2_mcq_6", ch: 2, part: "I", type: "mcq", num: 6,
+    q: "Trong phân tử tinh bột, thành phần nào có cấu trúc mạch phân nhánh?",
+    opts: ["Amylose.", "Amylopectin.", "Cellulose.", "Maltose."],
+    ans: 1,
+    exp: "Amylopectin có cấu trúc mạch phân nhánh (chứa cả liên kết α-1,4 và α-1,6-glycoside); amylose mạch không phân nhánh."
+  },
+  {
+    id: "c2_mcq_7", ch: 2, part: "I", type: "mcq", num: 7,
+    q: "Thuốc thử dùng để nhận biết hồ tinh bột cho màu xanh tím đặc trưng là",
+    opts: ["dung dịch I<sub>2</sub>.", "nước Br<sub>2</sub>.", "dung dịch HCl.", "quỳ tím."],
+    ans: 0,
+    exp: "Hồ tinh bột phản ứng với dung dịch iodine (I<sub>2</sub>) tạo phức màu xanh tím đặc trưng."
+  },
+  {
+    id: "c2_mcq_8", ch: 2, part: "I", type: "mcq", num: 8,
+    q: "Cellulose tan được trong dung môi nào sau đây?",
+    opts: ["Nước lạnh.", "Ethanol.", "Nước Schweizer.", "Hexane."],
+    ans: 2,
+    exp: "Cellulose không tan trong nước và các dung môi hữu cơ thông thường, nhưng tan được trong nước Schweizer ([Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub>)."
+  },
+  {
+    id: "c2_tf_1", ch: 2, part: "II", type: "tf", num: 1,
+    q: "Xét các tính chất hóa học của glucose và fructose:",
+    stmts: [
+      { key: "a", text: "Glucose và fructose là đồng phân cấu tạo của nhau, cùng có công thức C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>.", ans: true },
+      { key: "b", text: "Fructose không có nhóm –CHO nhưng vẫn phản ứng tráng bạc do chuyển hóa thành glucose trong môi trường kiềm.", ans: true },
+      { key: "c", text: "Cả glucose và fructose đều làm mất màu dung dịch nước bromine ở điều kiện thường.", ans: false },
+      { key: "d", text: "Khi đun nóng với Cu(OH)<sub>2</sub> trong môi trường NaOH, glucose tạo kết tủa Cu<sub>2</sub>O màu đỏ gạch.", ans: true }
+    ],
+    exp: "a) Đúng. b) Đúng. c) Sai (fructose không làm mất màu nước Br<sub>2</sub>). d) Đúng."
+  },
+  {
+    id: "c2_tf_2", ch: 2, part: "II", type: "tf", num: 2,
+    q: "Xét các nhận định về saccharose, maltose, tinh bột và cellulose:",
+    stmts: [
+      { key: "a", text: "Thủy phân hoàn toàn saccharose trong môi trường acid thu được α-glucose và β-fructose.", ans: true },
+      { key: "b", text: "Maltose có khả năng phản ứng với thuốc thử Tollens và làm mất màu nước bromine.", ans: true },
+      { key: "c", text: "Tinh bột và cellulose là đồng phân của nhau vì đều có công thức (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>.", ans: false },
+      { key: "d", text: "Phản ứng của cellulose với HNO<sub>3</sub> đặc (xt H<sub>2</sub>SO<sub>4</sub> đặc) tạo cellulose trinitrate dùng làm thuốc súng không khói.", ans: true }
+    ],
+    exp: "a) Đúng. b) Đúng (maltose có nhóm –OH hemiacetal tự do, mở vòng tạo nhóm –CHO). c) Sai (khác hệ số n nên không phải đồng phân). d) Đúng."
+  },
+  {
+    id: "c2_sa_1", ch: 2, part: "III", type: "sa", num: 1,
+    q: "Thủy phân hoàn toàn 17,1 g saccharose trong môi trường acid, trung hòa acid dư rồi cho toàn bộ sản phẩm tác dụng với [Ag(NH<sub>3</sub>)<sub>2</sub>]OH dư. Khối lượng Ag thu được là bao nhiêu gam?",
+    ans: ["21.6", "21,6"],
+    exp: "n<sub>saccharose</sub> = 17,1/342 = 0,05 mol → thủy phân tạo 0,05 mol glucose + 0,05 mol fructose.<br>n<sub>Ag</sub> = 4 × 0,05 = 0,2 mol → m<sub>Ag</sub> = 0,2 × 108 = <strong>21,6 g</strong>."
+  },
+  {
+    id: "c2_sa_2", ch: 2, part: "III", type: "sa", num: 2,
+    q: "Lên men 180 g glucose thành ethanol với hiệu suất 80%. Thể tích khí CO<sub>2</sub> sinh ra (đkc: 25°C, 1 bar; 24,79 L/mol) là bao nhiêu lít? (làm tròn đến hàng phần trăm)",
+    ans: ["39.66", "39,66"],
+    exp: "n<sub>glucose</sub> = 180/180 = 1 mol → n<sub>CO<sub>2</sub></sub> = 2 × 1 × 0,8 = 1,6 mol.<br>V<sub>CO<sub>2</sub></sub> = 1,6 × 24,79 = <strong>39,66 L</strong>."
+  },
+  {
+    id: "c2_es_1", ch: 2, part: "IV", type: "essay", num: 1,
+    q: "Từ 162 kg tinh bột người ta sản xuất ethanol bằng phương pháp lên men với hiệu suất toàn bộ quá trình đạt 75%. Biết khối lượng riêng của ethanol nguyên chất là 0,8 kg/L. Tính thể tích dung dịch rượu 46° thu được (L).",
+    exp: "n<sub>mắt xích TB</sub> = 162/162 = 1 kmol → m<sub>C<sub>2</sub>H<sub>5</sub>OH</sub> = 1 × 2 × 46 × 0,75 = 69 kg.<br>V<sub>ethanol nguyên chất</sub> = 69 / 0,8 = 86,25 L.<br>V<sub>dd rượu 46°</sub> = 86,25 × 100 / 46 = <strong>187,5 L</strong>."
+  },
+  {
+    id: "c2_es_2", ch: 2, part: "IV", type: "essay", num: 2,
+    q: "Viết phương trình hóa học điều chế cellulose trinitrate từ cellulose và tính khối lượng cellulose trinitrate thu được khi cho 16,2 g cellulose tác dụng với HNO<sub>3</sub> đặc dư (hiệu suất 80%).",
+    exp: "PTHH: [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub> + 3nHNO<sub>3</sub> → [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(ONO<sub>2</sub>)<sub>3</sub>]<sub>n</sub> + 3nH<sub>2</sub>O (xt H<sub>2</sub>SO<sub>4</sub> đặc, t°).<br>n<sub>mắt xích cellulose</sub> = 16,2/162 = 0,1 mol → m<sub>cellulose trinitrate</sub> = 0,1 × 297 × 0,8 = <strong>23,76 g</strong>."
+  },
+
+  // ================= CHƯƠNG 3 =================
+  {
+    id: "c3_mcq_1", ch: 3, part: "I", type: "mcq", num: 1,
+    q: "Amine nào sau đây thuộc loại amine bậc hai?",
+    opts: ["CH<sub>3</sub>NH<sub>2</sub>.", "(CH<sub>3</sub>)<sub>2</sub>NH.", "(CH<sub>3</sub>)<sub>3</sub>N.", "C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>."],
+    ans: 1,
+    exp: "(CH<sub>3</sub>)<sub>2</sub>NH (dimethylamine) có 2 nguyên tử H trong NH<sub>3</sub> bị thay thế bởi gốc hydrocarbon → amine bậc hai."
+  },
+  {
+    id: "c3_mcq_2", ch: 3, part: "I", type: "mcq", num: 2,
+    q: "Ở điều kiện thường, amine nào sau đây là chất lỏng, ít tan trong nước?",
+    opts: ["Methylamine.", "Dimethylamine.", "Ethylamine.", "Aniline."],
+    ans: 3,
+    exp: "Aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>) ở điều kiện thường là chất lỏng không màu, ít tan trong nước. Methylamine, dimethylamine, ethylamine là chất khí tan nhiều trong nước."
+  },
+  {
+    id: "c3_mcq_3", ch: 3, part: "I", type: "mcq", num: 3,
+    q: "Nhỏ vài giọt nước bromine vào ống nghiệm chứa dung dịch aniline, hiện tượng quan sát được là",
+    opts: ["xuất hiện kết tủa trắng.", "xuất hiện kết tủa vàng.", "dung dịch chuyển màu tím.", "sủi bọt khí không màu."],
+    ans: 0,
+    exp: "Aniline phản ứng với nước Br<sub>2</sub> tạo kết tủa trắng 2,4,6-tribromoaniline."
+  },
+  {
+    id: "c3_mcq_4", ch: 3, part: "I", type: "mcq", num: 4,
+    q: "Amine mạch hở bậc một tác dụng với dung dịch HNO<sub>2</sub> ở nhiệt độ thường giải phóng khí",
+    opts: ["O<sub>2</sub>.", "H<sub>2</sub>.", "N<sub>2</sub>.", "CO<sub>2</sub>."],
+    ans: 2,
+    exp: "R–NH<sub>2</sub> + HNO<sub>2</sub> → R–OH + N<sub>2</sub>↑ + H<sub>2</sub>O."
+  },
+  {
+    id: "c3_mcq_5", ch: 3, part: "I", type: "mcq", num: 5,
+    q: "Dung dịch amino acid nào sau đây làm quỳ tím chuyển sang màu hồng?",
+    opts: ["Glycine.", "Alanine.", "Lysine.", "Glutamic acid."],
+    ans: 3,
+    exp: "Glutamic acid có 2 nhóm –COOH và 1 nhóm –NH<sub>2</sub> nên có tính acid, làm quỳ tím hóa hồng."
+  },
+  {
+    id: "c3_mcq_6", ch: 3, part: "I", type: "mcq", num: 6,
+    q: "Phân tử khối của alanine (C<sub>3</sub>H<sub>7</sub>O<sub>2</sub>N) là",
+    opts: ["75.", "89.", "117.", "146."],
+    ans: 1,
+    exp: "M<sub>alanine</sub> = 3×12 + 7×1 + 2×16 + 14 = 89."
+  },
+  {
+    id: "c3_mcq_7", ch: 3, part: "I", type: "mcq", num: 7,
+    q: "Số liên kết peptide trong phân tử tetrapeptide Gly–Ala–Val–Ala là",
+    opts: ["2.", "3.", "4.", "5."],
+    ans: 1,
+    exp: "Tetrapeptide gồm 4 gốc α-amino acid nên có 4 − 1 = 3 liên kết peptide."
+  },
+  {
+    id: "c3_mcq_8", ch: 3, part: "I", type: "mcq", num: 8,
+    q: "Chất nào sau đây <em>không</em> có phản ứng màu biuret với Cu(OH)<sub>2</sub> trong môi trường kiềm?",
+    opts: ["Albumin.", "Gly–Ala–Val.", "Gly–Ala.", "Polypeptide."],
+    ans: 2,
+    exp: "Phản ứng màu biuret xảy ra với peptide có từ 2 liên kết peptide trở lên (tripeptide trở lên) và protein. Dipeptide Gly–Ala chỉ có 1 liên kết peptide nên không có phản ứng màu biuret."
+  },
+  {
+    id: "c3_mcq_9", ch: 3, part: "I", type: "mcq", num: 9,
+    q: "Protein nào sau đây thuộc loại protein hình cầu, tan trong nước tạo dung dịch keo?",
+    opts: ["Keratin.", "Collagen.", "Fibroin.", "Albumin."],
+    ans: 3,
+    exp: "Albumin (lòng trắng trứng) là protein hình cầu, tan trong nước tạo dung dịch keo; keratin, collagen, fibroin là protein hình sợi, không tan trong nước."
+  },
+  {
+    id: "c3_mcq_10", ch: 3, part: "I", type: "mcq", num: 10,
+    q: "Khi nhỏ dung dịch HNO<sub>3</sub> đặc vào lòng trắng trứng (albumin), hiện tượng tạo thành là",
+    opts: ["chất rắn màu vàng.", "dung dịch màu xanh lam.", "dung dịch màu tím.", "kết tủa màu đỏ gạch."],
+    ans: 0,
+    exp: "Albumin tác dụng với HNO<sub>3</sub> đặc tạo chất rắn màu vàng (phản ứng thế nitro vào vòng thơm và đông tụ protein)."
+  },
+  {
+    id: "c3_tf_1", ch: 3, part: "II", type: "tf", num: 1,
+    q: "Xét tính chất của methylamine và aniline:",
+    stmts: [
+      { key: "a", text: "Dung dịch methylamine làm quỳ tím hóa xanh, còn dung dịch aniline không làm đổi màu quỳ tím.", ans: true },
+      { key: "b", text: "Methylamine phản ứng với dung dịch FeCl<sub>3</sub> tạo kết tủa Fe(OH)<sub>3</sub> màu nâu đỏ.", ans: true },
+      { key: "c", text: "Aniline dễ tham gia phản ứng thế vào vòng thơm hơn benzene nhờ nhóm –NH<sub>2</sub> hoạt hóa vị trí ortho, para.", ans: true },
+      { key: "d", text: "Cả methylamine và aniline đều hòa tan Cu(OH)<sub>2</sub> tạo phức màu xanh lam.", ans: false }
+    ],
+    exp: "a) Đúng. b) Đúng. c) Đúng. d) Sai (aniline không tạo phức màu xanh lam với Cu(OH)<sub>2</sub>)."
+  },
+  {
+    id: "c3_tf_2", ch: 3, part: "II", type: "tf", num: 2,
+    q: "Xét hiện tượng điện di của glycine (pI ≈ 6,0) và cấu tạo peptide, enzyme:",
+    stmts: [
+      { key: "a", text: "Ở pH = 2 (môi trường acid mạnh), glycine tồn tại chủ yếu dạng cation và di chuyển về cực âm (−).", ans: true },
+      { key: "b", text: "Ở pH = 6, glycine tồn tại chủ yếu dạng ion lưỡng cực nên hầu như không di chuyển trong điện trường.", ans: true },
+      { key: "c", text: "Khi đun nóng, lòng trắng trứng bị đông tụ là do phản ứng thủy phân protein thành α-amino acid.", ans: false },
+      { key: "d", text: "Enzyme là chất xúc tác sinh học có tính chọn lọc cao, hoạt động theo cơ chế \"chìa khóa – ổ khóa\".", ans: true }
+    ],
+    exp: "a) Đúng. b) Đúng. c) Sai (đông tụ protein do đun nóng là sự biến tính cấu trúc không gian, không phải phản ứng thủy phân). d) Đúng."
+  },
+  {
+    id: "c3_sa_1", ch: 3, part: "III", type: "sa", num: 1,
+    q: "Cho 4,5 g ethylamine (C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>) phản ứng vừa đủ với dung dịch HCl. Khối lượng muối ethylammonium chloride thu được là bao nhiêu gam?",
+    ans: ["8.15", "8,15"],
+    exp: "n<sub>amine</sub> = 4,5/45 = 0,1 mol → m<sub>muối</sub> = 0,1 × (45 + 36,5) = <strong>8,15 g</strong>."
+  },
+  {
+    id: "c3_sa_2", ch: 3, part: "III", type: "sa", num: 2,
+    q: "Cho 14,7 g glutamic acid phản ứng hoàn toàn với dung dịch NaOH dư, cô cạn dung dịch thu được bao nhiêu gam muối disodium glutamate?",
+    ans: ["19.1", "19,1"],
+    exp: "n<sub>Glu</sub> = 14,7/147 = 0,1 mol → phản ứng theo tỉ lệ 1 : 2 tạo Na<sub>2</sub>Glu.<br>m<sub>muối</sub> = 0,1 × (147 + 2×22) = <strong>19,1 g</strong>."
+  },
+  {
+    id: "c3_es_1", ch: 3, part: "IV", type: "essay", num: 1,
+    q: "Cho 11,8 g hỗn hợp X gồm methylamine và dimethylamine tác dụng vừa đủ với V mL dung dịch HCl 1 M, cô cạn dung dịch thu được 22,75 g hỗn hợp muối khan. Tính V.",
+    exp: "Áp dụng định luật bảo toàn khối lượng:<br>m<sub>HCl</sub> = m<sub>muối</sub> − m<sub>amine</sub> = 22,75 − 11,8 = 10,95 g.<br>n<sub>HCl</sub> = 10,95 / 36,5 = 0,3 mol → V = 0,3 / 1 = <strong>0,3 L (300 mL)</strong>."
+  },
+  {
+    id: "c3_es_2", ch: 3, part: "IV", type: "essay", num: 2,
+    q: "Trùng ngưng 26,2 g ε-aminocaproic acid với hiệu suất đạt 90%. Tính khối lượng tơ capron (polycaproamide) và khối lượng H<sub>2</sub>O thu được.",
+    exp: "n<sub>ε-aminocaproic acid</sub> = 26,2 / 131 = 0,2 mol.<br>Mỗi mắt xích capron có M = 131 − 18 = 113.<br>m<sub>capron</sub> = 0,2 × 113 × 0,9 = <strong>20,34 g</strong>.<br>m<sub>H<sub>2</sub>O</sub> = 0,2 × 18 × 0,9 = <strong>3,24 g</strong>."
+  },
+
+  // ================= CHƯƠNG 4 =================
+  {
+    id: "c4_mcq_1", ch: 4, part: "I", type: "mcq", num: 1,
+    q: "Monomer dùng để điều chế poly(vinyl chloride) (PVC) là",
+    opts: ["CH<sub>2</sub>=CH<sub>2</sub>.", "CH<sub>2</sub>=CH–Cl.", "CH<sub>2</sub>=CH–CH<sub>3</sub>.", "C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub>."],
+    ans: 1,
+    exp: "PVC được điều chế bằng phản ứng trùng hợp vinyl chloride (CH<sub>2</sub>=CH–Cl)."
+  },
+  {
+    id: "c4_mcq_2", ch: 4, part: "I", type: "mcq", num: 2,
+    q: "Polymer nào sau đây được tổng hợp bằng phản ứng <em>trùng ngưng</em>?",
+    opts: ["PE.", "PS.", "PMMA.", "Nylon-6,6."],
+    ans: 3,
+    exp: "Nylon-6,6 được điều chế từ phản ứng trùng ngưng hexamethylenediamine và adipic acid. PE, PS, PMMA đều được tổng hợp bằng phản ứng trùng hợp."
+  },
+  {
+    id: "c4_mcq_3", ch: 4, part: "I", type: "mcq", num: 3,
+    q: "Phản ứng lưu hóa cao su thiên nhiên với lưu huỳnh thuộc loại phản ứng nào của polymer?",
+    opts: ["Cắt mạch polymer.", "Giữ nguyên mạch polymer.", "Tăng mạch polymer.", "Depolymer hóa."],
+    ans: 2,
+    exp: "Lưu hóa cao su tạo ra các cầu nối disulfide (–S–S–) giữa các mạch polymer nên thuộc loại phản ứng tăng mạch polymer."
+  },
+  {
+    id: "c4_mcq_4", ch: 4, part: "I", type: "mcq", num: 4,
+    q: "Tơ nào sau đây thuộc loại tơ bán tổng hợp (tơ nhân tạo)?",
+    opts: ["Tơ tằm.", "Tơ visco.", "Tơ nylon-6,6.", "Tơ nitron."],
+    ans: 1,
+    exp: "Tơ visco (và tơ cellulose acetate) là tơ bán tổng hợp, chế biến hóa học từ polymer thiên nhiên là cellulose."
+  },
+  {
+    id: "c4_mcq_5", ch: 4, part: "I", type: "mcq", num: 5,
+    q: "Cao su buna-N có khả năng chống dầu tốt, được điều chế bằng cách đồng trùng hợp buta-1,3-diene với",
+    opts: ["styrene.", "isoprene.", "acrylonitrile.", "chloroprene."],
+    ans: 2,
+    exp: "Cao su buna-N được điều chế bằng cách đồng trùng hợp buta-1,3-diene và acrylonitrile (CH<sub>2</sub>=CH–CN)."
+  },
+  {
+    id: "c4_mcq_6", ch: 4, part: "I", type: "mcq", num: 6,
+    q: "Vật liệu nào sau đây là polymer <em>nhiệt rắn</em> (không tái chế được khi đun nóng)?",
+    opts: ["PP.", "PS.", "PVC.", "PPF."],
+    ans: 3,
+    exp: "PPF (nhựa phenol-formaldehyde dạng mạng không gian) là polymer nhiệt rắn; PP, PS, PVC là polymer nhiệt dẻo."
+  },
+  {
+    id: "c4_mcq_7", ch: 4, part: "I", type: "mcq", num: 7,
+    q: "Hai thành phần chính cấu tạo nên vật liệu composite là",
+    opts: ["vật liệu nền và vật liệu cốt.", "chất dẻo và chất độn màu.", "monomer và dung môi hữu cơ.", "cao su thiên nhiên và lưu huỳnh."],
+    ans: 0,
+    exp: "Vật liệu composite gồm hai thành phần chính là vật liệu nền (polymer) và vật liệu cốt (sợi, hạt gia cường)."
+  },
+  {
+    id: "c4_mcq_8", ch: 4, part: "I", type: "mcq", num: 8,
+    q: "Thành phần của nhựa vá săm là dung dịch dạng keo của cao su hòa tan trong",
+    opts: ["nước cất.", "dung dịch NaOH.", "xăng hoặc toluene.", "dung dịch HCl."],
+    ans: 2,
+    exp: "Cao su không tan trong nước nhưng tan trong dung môi hữu cơ như xăng, benzene, toluene tạo dung dịch keo dùng làm nhựa vá săm."
+  },
+  {
+    id: "c4_tf_1", ch: 4, part: "II", type: "tf", num: 1,
+    q: "Xét các phương pháp điều chế và tính chất hóa học của polymer:",
+    stmts: [
+      { key: "a", text: "Monomer tham gia phản ứng trùng hợp phải có liên kết bội (π) hoặc vòng kém bền.", ans: true },
+      { key: "b", text: "Poly(vinyl acetate) (PVAc) tác dụng với dung dịch NaOH là phản ứng cắt mạch polymer.", ans: false },
+      { key: "c", text: "Thủy phân tinh bột và cellulose trong môi trường acid đều thu được glucose.", ans: true },
+      { key: "d", text: "Cao su chloroprene có tính bền với dầu và khó cháy.", ans: true }
+    ],
+    exp: "a) Đúng. b) Sai (PVAc tác dụng với NaOH tạo PVA và CH<sub>3</sub>COONa là phản ứng <em>giữ nguyên mạch</em> polymer). c) Đúng. d) Đúng."
+  },
+  {
+    id: "c4_tf_2", ch: 4, part: "II", type: "tf", num: 2,
+    q: "Xét phân loại và ứng dụng của các vật liệu polymer:",
+    stmts: [
+      { key: "a", text: "Sợi bông, len và tơ tằm đều thuộc loại tơ tự nhiên.", ans: true },
+      { key: "b", text: "Tơ nylon-6,6 và tơ capron bền với dung dịch kiềm mạnh vì chứa nhóm –CO–NH–.", ans: false },
+      { key: "c", text: "Poly(methyl methacrylate) (PMMA) trong suốt, được dùng làm thủy tinh hữu cơ.", ans: true },
+      { key: "d", text: "Kí hiệu số 3 trong hệ thống nhận dạng tái chế nhựa là PVC.", ans: true }
+    ],
+    exp: "a) Đúng. b) Sai (liên kết –CO–NH– dễ bị thủy phân trong dung dịch acid mạnh và kiềm mạnh). c) Đúng. d) Đúng."
+  },
+  {
+    id: "c4_sa_1", ch: 4, part: "III", type: "sa", num: 1,
+    q: "Một đoạn mạch poly(vinyl chloride) (PVC) có phân tử khối trung bình là 250 000. Hệ số trùng hợp của đoạn mạch PVC đó là bao nhiêu?",
+    ans: ["4000", "4 000"],
+    exp: "M<sub>mắt xích PVC</sub> = 62,5.<br>Hệ số trùng hợp n = 250 000 / 62,5 = <strong>4 000 mắt xích</strong>."
+  },
+  {
+    id: "c4_sa_2", ch: 4, part: "III", type: "sa", num: 2,
+    q: "Tính phần trăm khối lượng nguyên tố nitrogen trong một mắt xích của tơ nylon-6 (capron, M = 113). (làm tròn đến hàng phần trăm)",
+    ans: ["12.39", "12,39", "12.39%", "12,39%"],
+    exp: "Mỗi mắt xích capron (–NH–(CH<sub>2</sub>)<sub>5</sub>–CO–) có 1 nguyên tử N.<br>%N = (14 / 113) × 100% = <strong>12,39%</strong>."
+  },
+  {
+    id: "c4_es_1", ch: 4, part: "IV", type: "essay", num: 1,
+    q: "Đồng trùng hợp buta-1,3-diene với acrylonitrile thu được cao su buna-N có chứa 8,70% nitrogen về khối lượng. Xác định tỉ lệ số mắt xích giữa buta-1,3-diene và acrylonitrile trong mẫu cao su trên.",
+    exp: "Công thức một đoạn mạch cao su buna-N: (C<sub>4</sub>H<sub>6</sub>)<sub>a</sub>(C<sub>3</sub>H<sub>3</sub>N)<sub>b</sub>.<br>Ta có: 14b / (54a + 53b) = 0,087<br>→ 14b = 4,698a + 4,611b → 9,389b = 4,698a → a / b ≈ <strong>2 : 1</strong>."
+  },
+  {
+    id: "c4_es_2", ch: 4, part: "IV", type: "essay", num: 2,
+    q: "Trong công nghiệp, PVC được sản xuất từ khí ethylene qua 3 giai đoạn có hiệu suất lần lượt là 80%, 75% và 90%. Tính khối lượng ethylene (tấn) cần dùng để sản xuất 1 tấn PVC (làm tròn đến 3 chữ số sau dấu phẩy).",
+    exp: "Sơ đồ: C<sub>2</sub>H<sub>4</sub> (M = 28) → mắt xích PVC (M = 62,5).<br>m<sub>C<sub>2</sub>H<sub>4</sub></sub> = (1 × 28) / (62,5 × 0,80 × 0,75 × 0,90) = <strong>0,830 tấn</strong>."
+  },
+
+  // ================= CHƯƠNG 5 =================
+  {
+    id: "c5_mcq_1", ch: 5, part: "I", type: "mcq", num: 1,
+    q: "Giá trị thế điện cực chuẩn của cặp oxi hóa – khử nào được quy ước bằng 0,00 V?",
+    opts: ["Na<sup>+</sup>/Na.", "2H<sup>+</sup>/H<sub>2</sub>.", "Cu<sup>2+</sup>/Cu.", "Ag<sup>+</sup>/Ag."],
+    ans: 1,
+    exp: "Điện cực hydrogen chuẩn (cặp 2H<sup>+</sup>/H<sub>2</sub>) được quy ước có thế điện cực chuẩn E° = 0,00 V."
+  },
+  {
+    id: "c5_mcq_2", ch: 5, part: "I", type: "mcq", num: 2,
+    q: "Cho thế điện cực chuẩn: E°<sub>Mg<sup>2+</sup>/Mg</sub> = −2,356 V; E°<sub>Zn<sup>2+</sup>/Zn</sub> = −0,762 V; E°<sub>Cu<sup>2+</sup>/Cu</sub> = +0,340 V; E°<sub>Ag<sup>+</sup>/Ag</sub> = +0,799 V. Kim loại có tính khử mạnh nhất là",
+    opts: ["Mg.", "Zn.", "Cu.", "Ag."],
+    ans: 0,
+    exp: "E° càng nhỏ thì dạng khử (kim loại) có tính khử càng mạnh. E°<sub>Mg<sup>2+</sup>/Mg</sub> nhỏ nhất nên Mg có tính khử mạnh nhất."
+  },
+  {
+    id: "c5_mcq_3", ch: 5, part: "I", type: "mcq", num: 3,
+    q: "Trong pin Galvani Zn–Cu đang hoạt động, dòng electron di chuyển ở mạch ngoài từ",
+    opts: ["cực đồng sang cực kẽm.", "cực kẽm sang cực đồng.", "cầu muối sang cực đồng.", "cathode sang anode."],
+    ans: 1,
+    exp: "Trong pin Zn–Cu, Zn là cực âm (anode, bị oxi hóa nhường e) nên dòng electron chạy ở mạch ngoài từ cực kẽm sang cực đồng."
+  },
+  {
+    id: "c5_mcq_4", ch: 5, part: "I", type: "mcq", num: 4,
+    q: "Trong pin điện hóa Ni–Cu, quá trình xảy ra ở cực âm (anode) là",
+    opts: [
+      "Ni → Ni<sup>2+</sup> + 2e.",
+      "Ni<sup>2+</sup> + 2e → Ni.",
+      "Cu → Cu<sup>2+</sup> + 2e.",
+      "Cu<sup>2+</sup> + 2e → Cu."
+    ],
+    ans: 0,
+    exp: "Ni có E° nhỏ hơn Cu nên đóng vai trò cực âm (anode), xảy ra quá trình oxi hóa: Ni → Ni<sup>2+</sup> + 2e."
+  },
+  {
+    id: "c5_mcq_5", ch: 5, part: "I", type: "mcq", num: 5,
+    q: "Vai trò nào sau đây <em>không</em> phải là vai trò của cầu muối trong pin Galvani?",
+    opts: [
+      "Ngăn cách hai dung dịch chất điện li.",
+      "Cho dòng electron chạy trực tiếp qua cầu muối.",
+      "Trung hòa điện tích ở mỗi dung dịch điện li.",
+      "Đóng kín mạch điện."
+    ],
+    ans: 1,
+    exp: "Trong cầu muối chỉ có sự di chuyển của các ion (cation, anion) để trung hòa điện tích và đóng kín mạch; electron chạy ở dây dẫn mạch ngoài chứ không chạy qua cầu muối."
+  },
+  {
+    id: "c5_mcq_6", ch: 5, part: "I", type: "mcq", num: 6,
+    q: "Phản ứng hóa học tự diễn biến nào sau đây xảy ra ở điều kiện chuẩn (E°<sub>Cu<sup>2+</sup>/Cu</sub> = +0,34 V; E°<sub>Ag<sup>+</sup>/Ag</sub> = +0,799 V)?",
+    opts: [
+      "Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag.",
+      "2Ag + Cu<sup>2+</sup> → 2Ag<sup>+</sup> + Cu.",
+      "Ag + Cu → Ag<sup>+</sup> + Cu<sup>2+</sup>.",
+      "Cu<sup>2+</sup> + 2Ag<sup>+</sup> → Cu + 2Ag."
+    ],
+    ans: 0,
+    exp: "Theo quy tắc alpha: chất khử mạnh hơn (Cu) khử chất oxi hóa mạnh hơn (Ag<sup>+</sup>) → Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag."
+  },
+  {
+    id: "c5_tf_1", ch: 5, part: "II", type: "tf", num: 1,
+    q: "Thiết lập pin Galvani Zn–Cu ở điều kiện chuẩn (E°<sub>Zn<sup>2+</sup>/Zn</sub> = −0,762 V; E°<sub>Cu<sup>2+</sup>/Cu</sub> = +0,340 V):",
+    stmts: [
+      { key: "a", text: "Thanh Zn đóng vai trò cực âm (anode) và bị oxi hóa dần trong quá trình phóng điện.", ans: true },
+      { key: "b", text: "Sau một thời gian hoạt động, khối lượng thanh Cu tăng dần.", ans: true },
+      { key: "c", text: "Sức điện động chuẩn của pin Zn–Cu là 1,102 V.", ans: true },
+      { key: "d", text: "Nồng độ ion Zn<sup>2+</sup> trong dung dịch ZnSO<sub>4</sub> giảm dần theo thời gian.", ans: false }
+    ],
+    exp: "a) Đúng. b) Đúng (Cu<sup>2+</sup> + 2e → Cu bám lên thanh Cu). c) Đúng (E°<sub>pin</sub> = 0,340 − (−0,762) = 1,102 V). d) Sai (Zn → Zn<sup>2+</sup> + 2e nên nồng độ Zn<sup>2+</sup> <em>tăng dần</em>)."
+  },
+  {
+    id: "c5_sa_1", ch: 5, part: "III", type: "sa", num: 1,
+    q: "Tính sức điện động chuẩn (V) của pin Galvani tạo bởi hai cặp Zn<sup>2+</sup>/Zn (−0,762 V) và Ag<sup>+</sup>/Ag (+0,799 V).",
+    ans: ["1.561", "1,561"],
+    exp: "E°<sub>pin</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> = 0,799 − (−0,762) = <strong>1,561 V</strong>."
+  },
+  {
+    id: "c5_sa_2", ch: 5, part: "III", type: "sa", num: 2,
+    q: "Cho E°<sub>Fe<sup>2+</sup>/Fe</sub> = −0,44 V và E°<sub>Cu<sup>2+</sup>/Cu</sub> = +0,34 V. Tính sức điện động chuẩn (V) của pin điện hóa Fe–Cu.",
+    ans: ["0.78", "0,78"],
+    exp: "E°<sub>pin</sub> = 0,34 − (−0,44) = <strong>0,78 V</strong>."
+  },
+  {
+    id: "c5_es_1", ch: 5, part: "IV", type: "essay", num: 1,
+    q: "Một pin Galvani Zn–Cu dùng để thắp sáng một bóng đèn nhỏ với cường độ dòng điện ổn định I = 0,025 A. Nếu điện cực kẽm tiêu hao đúng 0,05 mol Zn trong quá trình phóng điện, hãy tính thời gian tối đa (giờ) pin thắp sáng bóng đèn. Biết Q = I × t = n<sub>e</sub> × F với F = 96 500 C/mol (làm tròn đến 2 chữ số thập phân).",
+    exp: "Zn → Zn<sup>2+</sup> + 2e → n<sub>e</sub> = 2 × 0,05 = 0,1 mol.<br>Q = n<sub>e</sub> × F = 0,1 × 96 500 = 9 650 C.<br>t = Q / I = 9 650 / 0,025 = 386 000 s = 386 000 / 3600 ≈ <strong>107,22 giờ</strong>."
+  }
+];
+
+// ==================== STATE MANAGEMENT ====================
+const STORAGE_KEY = "hoa12_hk1_review_v2";
+let state = {
+  chapter: "all",       // "all" or 1..5
+  typeFilter: "all",    // all | mcq | tf | sa | essay
+  statusFilter: "all",  // all | unanswered | wrong | saved
+  mode: "practice",     // practice | exam
+  submitted: false,
+  answers: {},          // { [qId]: number | {a:bool..} | string }
+  checked: {},          // { [qId]: boolean }
+  revealed: {},         // { [qId]: boolean }
+  wrongList: {},        // { [qId]: string } (lưu lý do/thông báo lần làm sai để hiển thị trong mục Làm sai)
+  saved: {},            // { [qId]: boolean }
+  essays: {},           // { [qId]: string }
+  theme: "light"
+};
+
+// Trạng thái tạm thời trong phiên để câu vừa làm lại đúng không biến mất đột ngột khi đang đứng ở mục "Làm sai"
+let justFixedInSession = {};
+let lastExamSummary = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed };
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+// ==================== SCORING & RESET HELPERS ====================
+function normalizeShortAns(str) {
+  if (!str) return "";
+  return str
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/,/g, ".")
+    .replace(/(gam|g|kg|lít|l|ml|mắt xích|mắtxích|v|giờ|tấn)$/i, "");
+}
+
+function evaluateQuestion(q) {
+  const ans = state.answers[q.id];
+  if (q.type === "mcq") {
+    if (ans === undefined || ans === null) return { attempted: false, score: 0, max: 0.25, isCorrect: false };
+    const ok = ans === q.ans;
+    return { attempted: true, score: ok ? 0.25 : 0, max: 0.25, isCorrect: ok };
+  }
+  if (q.type === "tf") {
+    if (!ans || Object.keys(ans).length === 0) return { attempted: false, score: 0, max: 1.0, isCorrect: false };
+    let correctCount = 0;
+    let answeredCount = 0;
+    q.stmts.forEach(s => {
+      if (ans[s.key] !== undefined) {
+        answeredCount++;
+        if (ans[s.key] === s.ans) correctCount++;
+      }
+    });
+    if (answeredCount === 0) return { attempted: false, score: 0, max: 1.0, isCorrect: false };
+    const scale = [0, 0.1, 0.25, 0.5, 1.0];
+    return { attempted: true, score: scale[correctCount], max: 1.0, isCorrect: correctCount === 4, correctCount };
+  }
+  if (q.type === "sa") {
+    if (!ans || !ans.toString().trim()) return { attempted: false, score: 0, max: 0.5, isCorrect: false };
+    const normUser = normalizeShortAns(ans);
+    const ok = q.ans.some(a => normalizeShortAns(a) === normUser);
+    return { attempted: true, score: ok ? 0.5 : 0, max: 0.5, isCorrect: ok };
+  }
+  const hasText = !!(state.essays[q.id] && state.essays[q.id].trim());
+  return { attempted: hasText || !!state.revealed[q.id], score: 0, max: 0, isCorrect: null };
+}
+
+// Xóa tiến độ 1 câu hỏi khi làm sai và đưa vào mục Làm sai
+function markWrongAndClearProgress(q, message) {
+  state.wrongList[q.id] = message;
+  delete state.answers[q.id];
+  delete state.checked[q.id];
+  delete state.revealed[q.id];
+  delete justFixedInSession[q.id];
+}
+
+// Đánh dấu câu đã làm đúng (xóa khỏi danh sách cần làm lại)
+function markCorrect(q) {
+  if (state.wrongList[q.id]) {
+    delete state.wrongList[q.id];
+    justFixedInSession[q.id] = true;
+  }
+}
+
+// Reset danh sách các câu hỏi bất kỳ (theo câu, theo phần, hoặc theo chương)
+function resetQuestionsByIds(ids) {
+  ids.forEach(id => {
+    delete state.answers[id];
+    delete state.checked[id];
+    delete state.revealed[id];
+    delete state.wrongList[id];
+    delete state.essays[id];
+    delete justFixedInSession[id];
+  });
+  state.submitted = false;
+  lastExamSummary = null;
+  saveState();
+  renderAll();
+}
+
+function getStats() {
+  let attempted = 0;
+  let score = 0;
+  let maxScore = 0;
+  let wrongCount = Object.keys(state.wrongList).length;
+  QUESTIONS.forEach(q => {
+    const ev = evaluateQuestion(q);
+    if (ev.attempted) attempted++;
+    score += ev.score;
+    maxScore += ev.max;
+  });
+  return { attempted, total: QUESTIONS.length, score, maxScore, wrongCount };
+}
+
+// ==================== RENDERING ====================
+function renderChapterNav() {
+  const nav = document.getElementById("chapterNav");
+  const allCount = QUESTIONS.length;
+  let html = `
+    <button class="nav-item ${state.chapter === 'all' ? 'active' : ''}" data-ch="all">
+      <span>📚 Tất cả 5 chương</span>
+      <span class="nav-badge">${allCount} câu</span>
+    </button>
+  `;
+  CHAPTERS.forEach(c => {
+    const chQs = QUESTIONS.filter(q => q.ch === c.id);
+    const done = chQs.filter(q => evaluateQuestion(q).attempted).length;
+    html += `
+      <button class="nav-item ${state.chapter === c.id ? 'active' : ''}" data-ch="${c.id}">
+        <span>${c.title.replace("Chương ", "Ch.")}</span>
+        <span class="nav-badge">${done}/${chQs.length}</span>
+      </button>
+    `;
+  });
+  nav.innerHTML = html;
+
+  nav.querySelectorAll(".nav-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.ch;
+      state.chapter = val === "all" ? "all" : Number(val);
+      justFixedInSession = {};
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+}
+
+function shouldShowFeedback(q) {
+  if (state.submitted) return true;
+  if (state.mode === "practice" && state.checked[q.id]) return true;
+  return false;
+}
+
+function renderQuestions() {
+  const container = document.getElementById("questionsContainer");
+  let list = QUESTIONS.filter(q => {
+    if (state.chapter !== "all" && q.ch !== state.chapter) return false;
+    if (state.typeFilter !== "all" && q.type !== state.typeFilter) return false;
+    const ev = evaluateQuestion(q);
+    if (state.statusFilter === "unanswered" && ev.attempted) return false;
+    if (state.statusFilter === "wrong") {
+      if (!state.wrongList[q.id] && !justFixedInSession[q.id]) return false;
+    }
+    if (state.statusFilter === "saved" && !state.saved[q.id]) return false;
+    return true;
+  });
+
+  if (list.length === 0) {
+    const emptyMsg = state.statusFilter === "wrong"
+      ? "🎉 Tuyệt vời! Hiện không còn câu nào trong mục Làm sai."
+      : "Không có câu hỏi nào phù hợp với bộ lọc hiện tại.";
+    container.innerHTML = `
+      <div class="q-card" style="text-align:center;padding:40px 20px;color:var(--text-muted);">
+        ${emptyMsg}
+      </div>
+    `;
+    return;
+  }
+
+  let html = "";
+  let lastCh = null;
+  let lastPart = null;
+
+  const partLabels = {
+    I: "Phần I. Trắc nghiệm nhiều phương án lựa chọn",
+    II: "Phần II. Trắc nghiệm Đúng – Sai",
+    III: "Phần III. Trắc nghiệm trả lời ngắn",
+    IV: "Phần IV. Tự luận"
+  };
+
+  list.forEach(q => {
+    if (q.ch !== lastCh) {
+      const chObj = CHAPTERS.find(c => c.id === q.ch);
+      html += `
+        <div class="section-header">
+          <div>
+            <h2>${chObj.title}</h2>
+            <span style="font-size:12.5px;opacity:0.9;">${QUESTIONS.filter(x => x.ch === q.ch).length} câu hỏi</span>
+          </div>
+          <button class="btn btn-sm btn-ghost-white" data-reset-ch="${q.ch}">↺ Làm lại chương này</button>
+        </div>
+      `;
+      lastCh = q.ch;
+      lastPart = null;
+    }
+    if (q.part !== lastPart) {
+      html += `
+        <div class="part-banner">
+          <span class="part-banner-title">${partLabels[q.part]}</span>
+          <button class="btn btn-sm" data-reset-part="${q.ch}|${q.part}">↺ Làm lại phần này</button>
+        </div>
+      `;
+      lastPart = q.part;
+    }
+
+    const showFb = shouldShowFeedback(q);
+    const ev = evaluateQuestion(q);
+    const hasWrongMsg = !!state.wrongList[q.id];
+
+    let cardCls = "q-card";
+    if (showFb && q.type !== "essay" && ev.attempted) {
+      cardCls += ev.isCorrect ? " correct-card" : " wrong-card";
+    } else if (hasWrongMsg) {
+      cardCls += " wrong-card";
+    }
+
+    const typeTag = {
+      mcq: "Chọn 1 đáp án",
+      tf: "Đúng / Sai (4 ý)",
+      sa: "Trả lời ngắn",
+      essay: "Tự luận"
+    }[q.type];
+
+    html += `<div class="${cardCls}" id="card_${q.id}">`;
+    html += `
+      <div class="q-top">
+        <div class="q-meta">
+          <span class="q-num">Câu ${q.num}</span>
+          <span class="q-tag">${typeTag}</span>
+          ${showFb && q.type !== "essay" && ev.attempted && ev.isCorrect
+            ? `<span class="badge-status status-ok">✓ ${justFixedInSession[q.id] ? "Đã làm lại đúng!" : "Chính xác"} (+${ev.score}đ)</span>`
+            : ""}
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;">
+          ${(ev.attempted || state.revealed[q.id] || hasWrongMsg)
+            ? `<button class="btn btn-sm" data-reset-q="${q.id}" title="Xóa câu trả lời của câu này">↺ Làm lại</button>`
+            : ""}
+          <button class="bookmark-btn ${state.saved[q.id] ? 'saved' : ''}" data-save="${q.id}" title="Đánh dấu xem lại">
+            ${state.saved[q.id] ? "★" : "☆"}
+          </button>
+        </div>
+      </div>
+      <div class="q-text">${q.q}</div>
+    `;
+
+    // Thông báo câu làm sai đã được xóa tiến độ để làm lại
+    if (hasWrongMsg) {
+      html += `
+        <div class="retry-alert">
+          <span>⚠️ ${state.wrongList[q.id]}</span>
+          <span style="font-size:12px;opacity:0.85;">(Đã xóa tiến độ & lưu vào mục Làm sai)</span>
+        </div>
+      `;
+    }
+
+    // Body by type
+    if (q.type === "mcq") {
+      const letters = ["A", "B", "C", "D"];
+      html += `<div class="options-grid">`;
+      q.opts.forEach((opt, idx) => {
+        const isSelected = state.answers[q.id] === idx;
+        let cls = "option-btn";
+        if (showFb && ev.isCorrect) {
+          if (idx === q.ans) cls += " opt-correct";
+        } else if (isSelected) {
+          cls += " selected";
+        }
+        html += `
+          <button class="${cls}" data-mcq="${q.id}" data-idx="${idx}">
+            <strong>${letters[idx]}.</strong> <span>${opt}</span>
+          </button>
+        `;
+      });
+      html += `</div>`;
+    } else if (q.type === "tf") {
+      const userTf = state.answers[q.id] || {};
+      html += `<div class="tf-list">`;
+      q.stmts.forEach(s => {
+        const val = userTf[s.key];
+        let rowCls = "tf-row";
+        if (showFb && ev.isCorrect) {
+          rowCls += " tf-correct";
+        }
+        html += `
+          <div class="${rowCls}">
+            <div class="tf-stmt"><strong>${s.key})</strong> ${s.text}
+              ${showFb && ev.isCorrect ? `<span style="font-size:12px;font-weight:700;margin-left:6px;">[Đáp án: ${s.ans ? 'ĐÚNG' : 'SAI'}]</span>` : ""}
+            </div>
+            <div class="tf-btns">
+              <button class="tf-choice ${val === true ? 'active-true' : ''}" data-tf="${q.id}" data-key="${s.key}" data-val="true">Đúng</button>
+              <button class="tf-choice ${val === false ? 'active-false' : ''}" data-tf="${q.id}" data-key="${s.key}" data-val="false">Sai</button>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    } else if (q.type === "sa") {
+      const val = state.answers[q.id] || "";
+      html += `
+        <div class="sa-box">
+          <input type="text" class="sa-input" placeholder="Nhập kết quả số..." value="${escapeHtml(val)}" data-sa="${q.id}" />
+          ${state.mode === "practice" ? `<button class="btn btn-primary" data-check="${q.id}">Kiểm tra</button>` : ""}
+          ${showFb && ev.isCorrect ? `<span style="font-size:13.5px;font-weight:700;color:var(--success);">Đáp án: ${q.ans[1] || q.ans[0]}</span>` : ""}
+        </div>
+      `;
+    } else if (q.type === "essay") {
+      const txt = state.essays[q.id] || "";
+      html += `
+        <textarea class="essay-area" placeholder="Viết nháp hoặc bài làm tự luận của bạn tại đây..." data-essay="${q.id}">${escapeHtml(txt)}</textarea>
+      `;
+    }
+
+    // Footer & Explanation toggle
+    const expOpen = !!state.revealed[q.id] || (showFb && ev.isCorrect && q.type !== "essay");
+    html += `
+      <div class="q-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${q.type === "tf" && state.mode === "practice" ? `<button class="btn btn-primary" data-check="${q.id}">Kiểm tra Đúng/Sai</button>` : ""}
+          <button class="btn" data-reveal="${q.id}">
+            ${expOpen ? "🙈 Ẩn lời giải" : "💡 Xem đáp án & lời giải"}
+          </button>
+        </div>
+      </div>
+      <div class="exp-box ${expOpen ? 'show' : ''}" id="exp_${q.id}">
+        <strong>Hướng dẫn giải:</strong><br>${q.exp}
+      </div>
+    `;
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+  attachQuestionListeners();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function attachQuestionListeners() {
+  // Reset chapter
+  document.querySelectorAll("[data-reset-ch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const chId = Number(btn.dataset.resetCh);
+      const chTitle = CHAPTERS.find(c => c.id === chId).title;
+      if (confirm(`Làm lại toàn bộ ${chTitle}?`)) {
+        const ids = QUESTIONS.filter(q => q.ch === chId).map(q => q.id);
+        resetQuestionsByIds(ids);
+      }
+    });
+  });
+
+  // Reset part
+  document.querySelectorAll("[data-reset-part]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [chStr, part] = btn.dataset.resetPart.split("|");
+      const chId = Number(chStr);
+      if (confirm(`Xóa tiến độ để làm lại Phần ${part} của Chương ${chId}?`)) {
+        const ids = QUESTIONS.filter(q => q.ch === chId && q.part === part).map(q => q.id);
+        resetQuestionsByIds(ids);
+      }
+    });
+  });
+
+  // Reset single question
+  document.querySelectorAll("[data-reset-q]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      resetQuestionsByIds([btn.dataset.resetQ]);
+    });
+  });
+
+  // Bookmark
+  document.querySelectorAll("[data-save]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.save;
+      state.saved[id] = !state.saved[id];
+      saveState();
+      renderAll();
+    });
+  });
+
+  // MCQ
+  document.querySelectorAll("[data-mcq]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.mcq;
+      const idx = Number(btn.dataset.idx);
+      const q = QUESTIONS.find(x => x.id === id);
+      const letters = ["A", "B", "C", "D"];
+
+      if (state.mode === "practice") {
+        if (idx === q.ans) {
+          state.answers[id] = idx;
+          state.checked[id] = true;
+          state.revealed[id] = true;
+          markCorrect(q);
+        } else {
+          markWrongAndClearProgress(q, `Bạn vừa chọn ${letters[idx]} chưa chính xác. Hãy chọn lại đáp án đúng!`);
+        }
+      } else {
+        state.answers[id] = idx;
+      }
+      saveState();
+      renderAll();
+    });
+  });
+
+  // True/False choices
+  document.querySelectorAll("[data-tf]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.tf;
+      const key = btn.dataset.key;
+      const val = btn.dataset.val === "true";
+      if (!state.answers[id]) state.answers[id] = {};
+      state.answers[id][key] = val;
+      saveState();
+      renderAll();
+    });
+  });
+
+  // Short answer input
+  document.querySelectorAll("[data-sa]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      state.answers[inp.dataset.sa] = inp.value;
+      saveState();
+      updateSidebarStats();
+    });
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Enter" && state.mode === "practice") {
+        checkSingleQuestion(inp.dataset.sa);
+      }
+    });
+  });
+
+  // Essay textarea
+  document.querySelectorAll("[data-essay]").forEach(ta => {
+    ta.addEventListener("input", () => {
+      state.essays[ta.dataset.essay] = ta.value;
+      saveState();
+      updateSidebarStats();
+    });
+  });
+
+  // Check button (for TF & SA in practice mode)
+  document.querySelectorAll("[data-check]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      checkSingleQuestion(btn.dataset.check);
+    });
+  });
+
+  // Reveal explanation
+  document.querySelectorAll("[data-reveal]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.reveal;
+      state.revealed[id] = !state.revealed[id];
+      saveState();
+      renderAll();
+    });
+  });
+}
+
+function checkSingleQuestion(id) {
+  const q = QUESTIONS.find(x => x.id === id);
+  const ev = evaluateQuestion(q);
+
+  if (!ev.attempted) {
+    alert("Bạn chưa nhập hoặc chọn câu trả lời!");
+    return;
+  }
+
+  if (q.type === "tf") {
+    const userTf = state.answers[id] || {};
+    if (Object.keys(userTf).length < 4) {
+      alert("Vui lòng chọn Đúng/Sai cho đủ cả 4 ý (a, b, c, d) trước khi kiểm tra!");
+      return;
+    }
+    if (ev.isCorrect) {
+      state.checked[id] = true;
+      state.revealed[id] = true;
+      markCorrect(q);
+    } else {
+      markWrongAndClearProgress(q, `Lần kiểm tra vừa rồi đúng ${ev.correctCount}/4 ý. Hãy làm lại cả 4 ý cho chính xác nhé!`);
+    }
+  } else if (q.type === "sa") {
+    if (ev.isCorrect) {
+      state.checked[id] = true;
+      state.revealed[id] = true;
+      markCorrect(q);
+    } else {
+      const typed = state.answers[id];
+      markWrongAndClearProgress(q, `Kết quả "${typed}" chưa chính xác. Hãy tính và nhập lại!`);
+    }
+  }
+  saveState();
+  renderAll();
+}
+
+function updateSidebarStats() {
+  const stats = getStats();
+  document.getElementById("progressText").textContent = `${stats.attempted} / ${stats.total}`;
+  const pct = Math.round((stats.attempted / stats.total) * 100);
+  document.getElementById("progressBar").style.width = `${pct}%`;
+  document.getElementById("liveScore").textContent = `${stats.score.toFixed(2)} / ${stats.maxScore.toFixed(2)} đ`;
+  document.getElementById("wrongFilterPill").textContent = `❌ Làm sai (${stats.wrongCount})`;
+}
+
+function updateExamBanner() {
+  const banner = document.getElementById("examBanner");
+  if (!state.submitted || !lastExamSummary) {
+    banner.classList.remove("show");
+    return;
+  }
+  const { score, maxScore, correctTotal, wrongTotal } = lastExamSummary;
+  const scale10 = maxScore > 0 ? (score / maxScore) * 10 : 0;
+  document.getElementById("finalScoreText").textContent =
+    `${score.toFixed(2)} / ${maxScore.toFixed(2)} điểm (Thang 10: ${scale10.toFixed(2)} đ)`;
+  document.getElementById("finalDetailText").textContent =
+    `Đạt tuyệt đối ${correctTotal} câu. Có ${wrongTotal} câu làm sai đã được xóa tiến độ và đưa vào mục "❌ Làm sai" để bạn luyện lại.`;
+  banner.classList.add("show");
+}
+
+function renderAll() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️ Giao diện" : "🌙 Giao diện";
+
+  document.querySelectorAll(".mode-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === state.mode);
+  });
+  document.getElementById("modeHint").textContent = state.mode === "practice"
+    ? "Câu làm sai sẽ tự xóa tiến độ và chuyển vào mục Làm sai để bạn luyện lại ngay."
+    : "Làm xong bấm \"Nộp bài & Chấm điểm\". Câu sai sẽ được đưa vào mục Làm sai để làm lại.";
+
+  document.querySelectorAll("#typeFilters .pill").forEach(p => {
+    p.classList.toggle("active", p.dataset.type === state.typeFilter);
+  });
+  document.querySelectorAll("#statusFilters .pill").forEach(p => {
+    p.classList.toggle("active", p.dataset.status === state.statusFilter);
+  });
+
+  renderChapterNav();
+  renderQuestions();
+  updateSidebarStats();
+  updateExamBanner();
+}
+
+// ==================== CONTROLS ====================
+document.getElementById("themeToggle").addEventListener("click", () => {
+  state.theme = state.theme === "light" ? "dark" : "light";
+  saveState();
+  renderAll();
+});
+
+document.querySelectorAll(".mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.mode = btn.dataset.mode;
+    saveState();
+    renderAll();
+  });
+});
+
+document.querySelectorAll("#typeFilters .pill").forEach(p => {
+  p.addEventListener("click", () => {
+    state.typeFilter = p.dataset.type;
+    justFixedInSession = {};
+    saveState();
+    renderAll();
+  });
+});
+
+document.querySelectorAll("#statusFilters .pill").forEach(p => {
+  p.addEventListener("click", () => {
+    state.statusFilter = p.dataset.status;
+    justFixedInSession = {};
+    saveState();
+    renderAll();
+  });
+});
+
+document.getElementById("jumpWrongBtn").addEventListener("click", () => {
+  state.chapter = "all";
+  state.typeFilter = "all";
+  state.statusFilter = "wrong";
+  justFixedInSession = {};
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("submitAllBtn").addEventListener("click", () => {
+  let score = 0;
+  let maxScore = 0;
+  let correctTotal = 0;
+  let wrongTotal = 0;
+
+  QUESTIONS.forEach(q => {
+    if (q.type === "essay") {
+      state.revealed[q.id] = true;
+      return;
+    }
+    const ev = evaluateQuestion(q);
+    maxScore += ev.max;
+    score += ev.score;
+
+    if (ev.attempted) {
+      if (ev.isCorrect) {
+        correctTotal++;
+        state.checked[q.id] = true;
+        state.revealed[q.id] = true;
+        markCorrect(q);
+      } else {
+        wrongTotal++;
+        const msg = q.type === "tf"
+          ? `Khi nộp bài, bạn đúng ${ev.correctCount}/4 ý. Hãy làm lại cho đúng cả 4 ý!`
+          : `Câu trả lời khi nộp bài chưa chính xác. Hãy làm lại câu này!`;
+        markWrongAndClearProgress(q, msg);
+      }
+    }
+  });
+
+  state.submitted = true;
+  lastExamSummary = { score, maxScore, correctTotal, wrongTotal };
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Bạn có chắc chắn muốn xóa toàn bộ câu trả lời của cả 5 chương và làm lại từ đầu không?")) {
+    const keepTheme = state.theme;
+    state = {
+      chapter: "all",
+      typeFilter: "all",
+      statusFilter: "all",
+      mode: state.mode,
+      submitted: false,
+      answers: {},
+      checked: {},
+      revealed: {},
+      wrongList: {},
+      saved: {},
+      essays: {},
+      theme: keepTheme
+    };
+    justFixedInSession = {};
+    lastExamSummary = null;
+    saveState();
+    renderAll();
+  }
+});
+
+// Init
+loadState();
+renderAll();
+</script>
+</body>
+</html>
